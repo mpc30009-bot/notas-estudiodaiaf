@@ -1,0 +1,1311 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ALTERADO: Título sem referência a emissor oficial -->
+  <title>Studio Daiane Flaschmann — Nota de Controle Interno</title>
+  <meta name="theme-color" content="#f5efe6">
+  <!-- NOVO: Fontes de traço fino (Montserrat Light e Raleway Light) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Raleway:wght@200;300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --surface: #ffffff;
+      --gold: #b88a2e;
+      --gold-dark: #8f691d;
+      /* NOVO: Cor marrom #6B4226 para títulos, cabeçalhos e rótulos */
+      --brown: #6B4226;
+      --border: #dfd4c3;
+      --text: #1f1b17;
+      --muted: #6e6459;
+      --danger: #a94442;
+      --ok: #2d6a4f;
+      --warn-bg: #fff4e5;
+      --warn-border: #c96a1b;
+      --warn-text: #8a3d00;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+
+    /* ALTERADO: Títulos, nome da empresa, cabeçalhos de seção e rótulos em marrom (#6B4226) com traço fino */
+    h1, h2, h3, .section-divider, label, .company-title, .summary-item span {
+      font-family: 'Montserrat', 'Raleway', sans-serif;
+      font-weight: 300;
+      color: var(--brown);
+    }
+
+    input, select, textarea, button, table, .sans { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    /* NOVO: Aviso obrigatório de destaque em todas as telas e na impressão */
+    .aviso-sem-valor {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-bottom: 2px solid var(--warn-border);
+      border-top: 2px solid var(--warn-border);
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.6px;
+      padding: 8px 12px;
+      text-transform: uppercase;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--gold);
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .logo-wrap img {
+      max-height: 82px;
+      max-width: 90%;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+    .header-info {
+      font-size: 0.78rem;
+      color: var(--text);
+      line-height: 1.5;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .header-info .company-title {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--brown);
+      letter-spacing: 0.5px;
+    }
+
+    .status-bar {
+      font-size: 0.74rem;
+      text-align: center;
+      padding: 6px;
+      background: #efe7db;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .status-bar.online { color: var(--ok); }
+
+    .container { max-width: 1020px; margin: 24px auto; padding: 0 16px; }
+
+    .top-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border-radius: 0;
+      transition: 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      padding: 26px 20px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+      border-radius: 0;
+    }
+    .quick-card:hover { border-color: var(--gold); background: #fcfaf6; }
+    .quick-card h3 { font-size: 1.1rem; color: var(--brown); margin-bottom: 6px; font-weight: 300; letter-spacing: 0.4px; }
+    .quick-card p { font-size: 0.82rem; color: var(--muted); }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .summary-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+      text-align: center;
+    }
+    .summary-item span { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--brown); font-weight: 300; }
+    .summary-item strong { display: block; font-size: 1.25rem; color: var(--text); margin-top: 6px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .panel h2 {
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: var(--brown);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .grid, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--brown); font-weight: 300; }
+    input, select, textarea {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      background: #fdfbf8;
+      color: var(--text); /* Texto digitado escuro e legível */
+      font-size: 0.92rem;
+      border-radius: 0;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    .campo-msg { font-size: 0.72rem; color: var(--muted); min-height: 14px; }
+    .campo-msg.erro { color: var(--danger); }
+    .campo-msg.ok { color: var(--ok); }
+
+    .section-divider {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+      padding-top: 12px;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--brown);
+      font-weight: 300;
+    }
+
+    /* NOVO: Bloco de itens dinâmicos */
+    .item-card {
+      border: 1px solid var(--border);
+      background: #fcfaf6;
+      padding: 14px;
+      margin-bottom: 12px;
+      grid-column: 1 / -1;
+    }
+    .item-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .item-card-header span {
+      font-family: 'Montserrat', 'Raleway', sans-serif;
+      font-weight: 300;
+      color: var(--brown);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    /* NOVO: Caixa de totais automáticos */
+    .totais-box {
+      grid-column: 1 / -1;
+      background: #f6f1ea;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: flex-end;
+      font-size: 0.9rem;
+    }
+    .totais-box div strong { color: var(--text); font-size: 1.05rem; }
+
+    .btn {
+      padding: 12px 18px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #ffffff;
+      font-size: 0.86rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 0;
+      transition: 0.2s;
+    }
+    .btn:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+    .btn-outline { background: transparent; color: var(--brown); border-color: var(--gold); }
+    .btn-outline:hover { background: var(--gold); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.72rem; }
+    .btn-del { border-color: var(--danger); background: transparent; color: var(--danger); }
+    .btn-del:hover { background: var(--danger); color: #fff; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; color: var(--text); }
+    th {
+      background: #f6f1ea;
+      color: var(--brown);
+      font-family: 'Montserrat', 'Raleway', sans-serif;
+      font-weight: 300;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .busca-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .busca-bar input { flex: 1; min-width: 220px; }
+
+    #printArea { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        display: block !important;
+        position: absolute; left: 0; top: 0; width: 100%;
+        padding: 18px; background: #fff; color: #000;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NOVO: Aviso obrigatório no topo de todas as telas -->
+<div class="aviso-sem-valor no-print">
+  DOCUMENTO SEM VALOR FISCAL - NÃO SUBSTITUI NOTA FISCAL
+</div>
+
+<header class="no-print">
+  <div class="logo-wrap">
+    <img src="logo.png" alt="Studio Daiane Flaschmann">
+  </div>
+  <!-- ALTERADO: Cabeçalho alimentado automaticamente pelos dados editáveis do emitente -->
+  <div class="header-info sans" id="headerEmitenteInfo">
+    <span class="company-title">Daiane Aparecida Fleischmann Szmigel</span> &nbsp;|&nbsp; CNPJ: <strong>13.407.014/0001-76</strong><br>
+    Rua Natal, nº 379, Sala 01 — Centro, Piên – PR, CEP 83.860-000<br>
+    Instagram: <strong>@studio.daiafle</strong>
+  </div>
+</header>
+
+<div id="syncStatus" class="status-bar sans no-print">Conectando ao Firebase...</div>
+
+<div class="container no-print">
+  <!-- Navegação mantida na mesma posição -->
+  <nav class="top-nav">
+    <button class="nav-btn active" id="nav-menu" onclick="abrirTela('menu')">Menu Rápido</button>
+    <button class="nav-btn" id="nav-servico" onclick="abrirFormulario('Serviços')">+ Serviço</button>
+    <button class="nav-btn" id="nav-produto" onclick="abrirFormulario('Produtos')">+ Produto</button>
+    <button class="nav-btn" id="nav-lista" onclick="abrirTela('lista')">Histórico de Documentos</button>
+  </nav>
+
+  <!-- TELA 1: MENU RÁPIDO -->
+  <section id="tela-menu">
+    <div class="summary sans">
+      <div class="summary-item">
+        <span>Total Registrado</span>
+        <strong id="sumTotal">R$ 0,00</strong>
+      </div>
+      <div class="summary-item">
+        <span>Serviços</span>
+        <strong id="sumServ">R$ 0,00</strong>
+      </div>
+      <div class="summary-item">
+        <span>Produtos</span>
+        <strong id="sumProd">R$ 0,00</strong>
+      </div>
+      <div class="summary-item">
+        <span>Documentos</span>
+        <strong id="sumQtd">0</strong>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <!-- ALTERADO: Rótulos sem termos de emissão fiscal oficial -->
+      <div class="quick-card" onclick="abrirFormulario('Serviços')">
+        <h3>Novo Comprovante de Serviço</h3>
+        <p class="sans">Registrar procedimentos estéticos ou serviços (sem valor fiscal).</p>
+      </div>
+      <div class="quick-card" onclick="abrirFormulario('Produtos')">
+        <h3>Nova Nota de Controle (Produtos)</h3>
+        <p class="sans">Registrar venda de produtos e cosméticos (sem valor fiscal).</p>
+      </div>
+      <div class="quick-card" onclick="abrirFormulario('Produtos e Serviços')">
+        <h3>Produtos e Serviços Juntos</h3>
+        <p class="sans">Incluir produtos e procedimentos no mesmo comprovante.</p>
+      </div>
+      <div class="quick-card" onclick="abrirTela('lista')">
+        <h3>Documentos Emitidos</h3>
+        <p class="sans">Buscar histórico, gerar PDF, imprimir ou compartilhar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 2: FORMULÁRIO -->
+  <section id="tela-form" class="panel" style="display:none;">
+    <h2 id="formTitulo">Nova Nota de Controle</h2>
+    <form id="formNota" class="sans">
+      <div class="grid">
+        <!-- NOVO: Seletor de tipo de documento (Produtos, Serviços ou ambos) -->
+        <div class="form-group full">
+          <label>Tipo de Documento</label>
+          <select id="tipo" onchange="aoMudarTipoDocumento()">
+            <option value="Serviços">Serviços</option>
+            <option value="Produtos">Produtos</option>
+            <option value="Produtos e Serviços">Produtos e Serviços na mesma nota</option>
+          </select>
+        </div>
+
+        <!-- IDENTIFICAÇÃO -->
+        <div class="section-divider">Identificação do Documento</div>
+        <div class="grid-4 full" style="grid-column: 1 / -1;">
+          <div class="form-group">
+            <label>Número Sequencial</label>
+            <input type="text" id="numeroSequencial" readonly placeholder="Automático">
+          </div>
+          <div class="form-group">
+            <label>Série (opcional)</label>
+            <input type="text" id="serie" placeholder="Ex: 1">
+          </div>
+          <div class="form-group">
+            <label>Data</label>
+            <input type="date" id="data" required>
+          </div>
+          <div class="form-group">
+            <label>Hora</label>
+            <input type="time" id="hora">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Natureza da Operação</label>
+          <input type="text" id="naturezaOperacao" value="Venda / Prestação de Serviço" placeholder="Ex: Venda de mercadoria">
+        </div>
+        <div class="form-group">
+          <label>Referência Interna (opcional)</label>
+          <input type="text" id="numeroOficial" placeholder="Ex: Pedido #12">
+        </div>
+
+        <!-- EMITENTE (Editável e pré-preenchido) -->
+        <div class="section-divider">Dados do Emitente (pré-preenchido e editável)</div>
+        <div class="grid-3 full" style="grid-column: 1 / -1;">
+          <div class="form-group">
+            <label>CNPJ do Emitente</label>
+            <input type="text" id="emitCnpj" value="13.407.014/0001-76" oninput="mascaraDoc(this); validarDocCampo(this, 'emitCnpjMsg')">
+            <span id="emitCnpjMsg" class="campo-msg ok">CNPJ válido</span>
+          </div>
+          <div class="form-group">
+            <label>Razão Social</label>
+            <input type="text" id="emitRazao" value="Daiane Aparecida Fleischmann Szmigel">
+          </div>
+          <div class="form-group">
+            <label>Nome Fantasia</label>
+            <input type="text" id="emitFantasia" value="Studio Daiane Flaschmann">
+          </div>
+          <div class="form-group">
+            <label>Endereço</label>
+            <input type="text" id="emitEndereco" value="Rua Natal, nº 379, Sala 01 — Centro">
+          </div>
+          <div class="form-group">
+            <label>CEP</label>
+            <input type="text" id="emitCep" value="83.860-000" oninput="mascaraCep(this)">
+          </div>
+          <div class="form-group">
+            <label>Município / UF</label>
+            <input type="text" id="emitMunicipio" value="Piên - PR">
+          </div>
+          <div class="form-group">
+            <label>Código IBGE (editável)</label>
+            <input type="text" id="emitIbge" placeholder="Consultar tabela oficial do IBGE">
+          </div>
+          <div class="form-group">
+            <label>Telefone</label>
+            <input type="text" id="emitTelefone" placeholder="(41) 99999-9999">
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" id="emitEmail" placeholder="contato@studio.com">
+          </div>
+          <div class="form-group">
+            <label>Inscrição Estadual (opcional)</label>
+            <input type="text" id="emitIE" placeholder="Isento ou número">
+          </div>
+          <div class="form-group">
+            <label>Inscrição Municipal (opcional)</label>
+            <input type="text" id="emitIM" placeholder="Número municipal">
+          </div>
+          <div class="form-group">
+            <label>Instagram</label>
+            <input type="text" id="emitInsta" value="@studio.daiafle">
+          </div>
+        </div>
+
+        <!-- CLIENTE -->
+        <div class="section-divider">Dados do Cliente</div>
+        <div class="form-group">
+          <label>CPF / CNPJ do Cliente</label>
+          <input type="text" id="cpf" placeholder="000.000.000-00 ou 00.000.000/0000-00" oninput="mascaraDoc(this); validarDocCampo(this, 'cliDocMsg')">
+          <span id="cliDocMsg" class="campo-msg"></span>
+        </div>
+        <div class="form-group">
+          <label>Nome / Razão Social</label>
+          <input type="text" id="cliente" placeholder="Nome completo" required>
+        </div>
+        <div class="form-group">
+          <label>E-mail do Cliente</label>
+          <input type="email" id="clienteEmail" placeholder="cliente@email.com">
+        </div>
+        <div class="form-group">
+          <label>Telefone / WhatsApp</label>
+          <input type="text" id="contato" placeholder="(41) 99999-9999">
+        </div>
+        <div class="grid-3 full" style="grid-column: 1 / -1;">
+          <div class="form-group">
+            <label>CEP (busca automática)</label>
+            <input type="text" id="cliCep" placeholder="00000-000" maxlength="9" oninput="mascaraCep(this)" onblur="buscarCepCliente(this.value)">
+            <span id="cepMsg" class="campo-msg"></span>
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Logradouro / Rua</label>
+            <input type="text" id="cliLogradouro" placeholder="Rua, Avenida...">
+          </div>
+          <div class="form-group">
+            <label>Número</label>
+            <input type="text" id="cliNumero" placeholder="Nº">
+          </div>
+          <div class="form-group">
+            <label>Complemento</label>
+            <input type="text" id="cliComplemento" placeholder="Sala, Apto...">
+          </div>
+          <div class="form-group">
+            <label>Bairro</label>
+            <input type="text" id="cliBairro" placeholder="Bairro">
+          </div>
+          <div class="form-group">
+            <label>Cidade</label>
+            <input type="text" id="cliCidade" placeholder="Cidade">
+          </div>
+          <div class="form-group">
+            <label>UF</label>
+            <input type="text" id="cliUf" maxlength="2" placeholder="PR">
+          </div>
+        </div>
+
+        <!-- ITENS (Produtos e/ou Serviços) -->
+        <div class="section-divider" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span>Itens do Documento (Produtos / Serviços)</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm btn-outline" id="btnAddProduto" onclick="adicionarItem('Produto')">+ Adicionar Produto</button>
+            <button type="button" class="btn btn-sm btn-outline" id="btnAddServico" onclick="adicionarItem('Serviço')">+ Adicionar Serviço</button>
+          </div>
+        </div>
+        <div id="listaItens" class="full" style="grid-column: 1 / -1;"></div>
+
+        <!-- IMPOSTOS (Informativos e Opcionais) -->
+        <div class="section-divider">Impostos (Informativos e Opcionais — deixe em branco se não quiser exibir)</div>
+        <div class="grid-4 full" style="grid-column: 1 / -1;">
+          <div class="form-group">
+            <label>ICMS (R$)</label>
+            <input type="number" id="impIcms" step="0.01" placeholder="Opcional" oninput="recalcularTotais()">
+          </div>
+          <div class="form-group">
+            <label>IPI (R$)</label>
+            <input type="number" id="impIpi" step="0.01" placeholder="Opcional" oninput="recalcularTotais()">
+          </div>
+          <div class="form-group">
+            <label>PIS (R$)</label>
+            <input type="number" id="impPis" step="0.01" placeholder="Opcional" oninput="recalcularTotais()">
+          </div>
+          <div class="form-group">
+            <label>COFINS (R$)</label>
+            <input type="number" id="impCofins" step="0.01" placeholder="Opcional" oninput="recalcularTotais()">
+          </div>
+          <div class="form-group">
+            <label>ISS (R$)</label>
+            <input type="number" id="impIss" step="0.01" placeholder="Opcional" oninput="recalcularTotais()">
+          </div>
+          <div class="form-group">
+            <label>Retenções (R$)</label>
+            <input type="number" id="impRetencoes" step="0.01" placeholder="Opcional" oninput="recalcularTotais()">
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Valor Aprox. Tributos — Lei 12.741/2012 (R$)</label>
+            <input type="number" id="impAprox" step="0.01" placeholder="Opcional">
+          </div>
+        </div>
+
+        <!-- PAGAMENTO -->
+        <div class="section-divider">Pagamento</div>
+        <div class="grid-4 full" style="grid-column: 1 / -1;">
+          <div class="form-group">
+            <label>Forma de Pagamento</label>
+            <select id="pagamento">
+              <option>PIX</option>
+              <option>Cartão de Crédito</option>
+              <option>Cartão de Débito</option>
+              <option>Dinheiro</option>
+              <option>Boleto</option>
+              <option>Transferência</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Parcelas</label>
+            <input type="number" id="parcelas" min="1" value="1">
+          </div>
+          <div class="form-group">
+            <label>Valor Pago (R$)</label>
+            <input type="number" id="valorPago" step="0.01" placeholder="0,00" oninput="recalcularTotais()">
+          </div>
+          <div class="form-group">
+            <label>Troco (R$)</label>
+            <input type="text" id="troco" readonly value="R$ 0,00">
+          </div>
+          <div class="form-group full" style="grid-column: 1 / -1;">
+            <label>Vencimentos das Parcelas (opcional)</label>
+            <input type="text" id="vencimentos" placeholder="Ex: 10/01/2027, 10/02/2027">
+          </div>
+        </div>
+
+        <!-- OUTROS -->
+        <div class="section-divider">Outros — Transportadora, Frete e Observações</div>
+        <div class="form-group">
+          <label>Transportadora (opcional)</label>
+          <input type="text" id="transportadora" placeholder="Nome da transportadora">
+        </div>
+        <div class="form-group">
+          <label>Dados do Frete (opcional)</label>
+          <input type="text" id="dadosFrete" placeholder="Ex: Por conta do destinatário / Placa">
+        </div>
+        <div class="form-group full">
+          <label>Observações / Informações Complementares</label>
+          <textarea id="obs" rows="2" placeholder="Anotações adicionais para o cliente..."></textarea>
+        </div>
+
+        <!-- RESUMO DE TOTAIS -->
+        <div class="totais-box">
+          <div>Produtos: <strong id="resProd">R$ 0,00</strong></div>
+          <div>Serviços: <strong id="resServ">R$ 0,00</strong></div>
+          <div>Descontos: <strong id="resDesc">R$ 0,00</strong></div>
+          <div>Frete: <strong id="resFrete">R$ 0,00</strong></div>
+          <div>Total Geral: <strong id="resGeral">R$ 0,00</strong></div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+        <button type="submit" id="btnSalvar" class="btn" style="flex:1;">Salvar na Nuvem</button>
+        <button type="button" class="btn btn-outline" onclick="abrirTela('menu')">Voltar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- TELA 3: HISTÓRICO -->
+  <section id="tela-lista" class="panel" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <h2 style="margin:0; border:0; padding:0;">Histórico de Documentos</h2>
+      <button class="btn btn-sm btn-outline" onclick="exportarCSV()">Baixar CSV</button>
+    </div>
+    <!-- NOVO: Busca no histórico -->
+    <div class="busca-bar sans">
+      <input type="text" id="buscaHistorico" placeholder="Buscar por número, cliente, CPF/CNPJ ou item..." oninput="renderizar()">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nº</th>
+            <th>Data</th>
+            <th>Tipo</th>
+            <th>Cliente</th>
+            <th>Itens</th>
+            <th>Total</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaNotas"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div id="printArea" class="sans"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import {
+    getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCco4bw64ozVPr3Xhmeqy54dyhf1wCq1HQ",
+    authDomain: "nota-fiscal-studiodaiaf.firebaseapp.com",
+    projectId: "nota-fiscal-studiodaiaf",
+    storageBucket: "nota-fiscal-studiodaiaf.firebasestorage.app",
+    messagingSenderId: "662128701953",
+    appId: "1:662128701953:web:e1df5360658b0deaa94600"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const notasCol = collection(db, "notas_studio_daiane");
+
+  let notas = [];
+  let itensForm = [];
+  const statusEl = document.getElementById('syncStatus');
+
+  function preencherDataHoraAtual() {
+    const agora = new Date();
+    document.getElementById('data').valueAsDate = agora;
+    document.getElementById('hora').value = agora.toTimeString().slice(0, 5);
+  }
+  preencherDataHoraAtual();
+
+  function moeda(v) {
+    return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  // NOVO: Máscaras e validação real de CPF e CNPJ
+  window.mascaraCep = function(el) {
+    let v = el.value.replace(/\D/g, '').slice(0, 8);
+    if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5);
+    el.value = v;
+  };
+
+  window.mascaraDoc = function(el) {
+    let v = el.value.replace(/\D/g, '').slice(0, 14);
+    if (v.length <= 11) {
+      v = v.replace(/(\d{3})(\d)/, '$1.$2')
+           .replace(/(\d{3})(\d)/, '$1.$2')
+           .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    } else {
+      v = v.replace(/^(\d{2})(\d)/, '$1.$2')
+           .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+           .replace(/\.(\d{3})(\d)/, '.$1/$2')
+           .replace(/(\d{4})(\d)/, '$1-$2');
+    }
+    el.value = v;
+  };
+
+  function validarCPF(cpf) {
+    cpf = cpf.replace(/\D/g, '');
+    if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false;
+    let soma = 0;
+    for (let i = 0; i < 9; i++) soma += parseInt(cpf[i]) * (10 - i);
+    let r = (soma * 10) % 11;
+    if (r === 10 || r === 11) r = 0;
+    if (r !== parseInt(cpf[9])) return false;
+    soma = 0;
+    for (let i = 0; i < 10; i++) soma += parseInt(cpf[i]) * (11 - i);
+    r = (soma * 10) % 11;
+    if (r === 10 || r === 11) r = 0;
+    return r === parseInt(cpf[10]);
+  }
+
+  function validarCNPJ(cnpj) {
+    cnpj = cnpj.replace(/\D/g, '');
+    if (cnpj.length !== 14 || /^(\d)\1+$/.test(cnpj)) return false;
+    const calc = (base) => {
+      let soma = 0, pos = base.length - 7;
+      for (let i = base.length; i >= 1; i--) {
+        soma += parseInt(base[base.length - i]) * pos--;
+        if (pos < 2) pos = 9;
+      }
+      const res = soma % 11;
+      return res < 2 ? 0 : 11 - res;
+    };
+    const d1 = calc(cnpj.slice(0, 12));
+    const d2 = calc(cnpj.slice(0, 13));
+    return d1 === parseInt(cnpj[12]) && d2 === parseInt(cnpj[13]);
+  }
+
+  window.validarDocCampo = function(el, msgId) {
+    const msg = document.getElementById(msgId);
+    const dig = el.value.replace(/\D/g, '');
+    if (!dig) { msg.innerText = ''; msg.className = 'campo-msg'; return true; }
+    if (dig.length === 11) {
+      const ok = validarCPF(dig);
+      msg.innerText = ok ? 'CPF válido' : 'CPF inválido';
+      msg.className = 'campo-msg ' + (ok ? 'ok' : 'erro');
+      return ok;
+    }
+    if (dig.length === 14) {
+      const ok = validarCNPJ(dig);
+      msg.innerText = ok ? 'CNPJ válido' : 'CNPJ inválido';
+      msg.className = 'campo-msg ' + (ok ? 'ok' : 'erro');
+      return ok;
+    }
+    msg.innerText = 'Informe 11 (CPF) ou 14 (CNPJ) dígitos';
+    msg.className = 'campo-msg erro';
+    return false;
+  };
+
+  // NOVO: Busca automática de CEP via ViaCEP
+  window.buscarCepCliente = async function(cepValor) {
+    const cep = cepValor.replace(/\D/g, '');
+    const msg = document.getElementById('cepMsg');
+    if (cep.length !== 8) { msg.innerText = ''; return; }
+    msg.innerText = 'Buscando endereço...';
+    msg.className = 'campo-msg';
+    try {
+      const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+      const dados = await res.json();
+      if (dados.erro) {
+        msg.innerText = 'CEP não encontrado.';
+        msg.className = 'campo-msg erro';
+        return;
+      }
+      document.getElementById('cliLogradouro').value = dados.logradouro || '';
+      document.getElementById('cliBairro').value = dados.bairro || '';
+      document.getElementById('cliCidade').value = dados.localidade || '';
+      document.getElementById('cliUf').value = dados.uf || '';
+      msg.innerText = 'Endereço preenchido.';
+      msg.className = 'campo-msg ok';
+    } catch {
+      msg.innerText = 'Não foi possível consultar o CEP.';
+      msg.className = 'campo-msg erro';
+    }
+  };
+
+  // NOVO: Gestão de itens dinâmicos (Produtos e Serviços)
+  window.adicionarItem = function(tipoItem) {
+    itensForm.push({
+      uid: Date.now() + Math.floor(Math.random() * 1000),
+      tipoItem,
+      codigo: '',
+      descricao: '',
+      unidade: tipoItem === 'Produto' ? 'UN' : 'HR',
+      qtd: 1,
+      valorUnit: 0,
+      desconto: 0,
+      frete: 0,
+      ncm: '',
+      cfop: '',
+      municipioPrestacao: 'Piên - PR',
+      lc116: ''
+    });
+    renderizarItensForm();
+  };
+
+  window.removerItem = function(uid) {
+    itensForm = itensForm.filter(i => i.uid !== uid);
+    renderizarItensForm();
+  };
+
+  window.atualizarItem = function(uid, campo, valor) {
+    const it = itensForm.find(i => i.uid === uid);
+    if (!it) return;
+    it[campo] = valor;
+    recalcularTotais();
+    const totalEl = document.getElementById('itTotal-' + uid);
+    if (totalEl) totalEl.innerText = moeda(calcularTotalItem(it));
+  };
+
+  function calcularTotalItem(it) {
+    const bruto = Number(it.qtd || 0) * Number(it.valorUnit || 0);
+    const desc = Number(it.desconto || 0);
+    const frete = it.tipoItem === 'Produto' ? Number(it.frete || 0) : 0;
+    return Math.max(0, bruto - desc + frete);
+  }
+
+  function renderizarItensForm() {
+    const wrap = document.getElementById('listaItens');
+    wrap.innerHTML = '';
+    if (!itensForm.length) {
+      wrap.innerHTML = '<p class="sans" style="font-size:0.85rem;color:#6e6459;margin-bottom:8px;">Nenhum item adicionado. Clique em "+ Adicionar Produto" ou "+ Adicionar Serviço".</p>';
+      recalcularTotais();
+      return;
+    }
+    itensForm.forEach((it, idx) => {
+      const isProd = it.tipoItem === 'Produto';
+      wrap.innerHTML += `
+        <div class="item-card">
+          <div class="item-card-header">
+            <span>Item ${idx + 1} — ${it.tipoItem}</span>
+            <button type="button" class="btn btn-sm btn-del" onclick="removerItem(${it.uid})">Remover</button>
+          </div>
+          <div class="grid-4">
+            ${isProd ? `
+              <div class="form-group">
+                <label>Código</label>
+                <input type="text" value="${it.codigo}" oninput="atualizarItem(${it.uid}, 'codigo', this.value)" placeholder="Cód.">
+              </div>` : ''}
+            <div class="form-group" style="grid-column: span ${isProd ? 2 : 3};">
+              <label>${isProd ? 'Descrição do Produto' : 'Descrição do Serviço'}</label>
+              <input type="text" value="${it.descricao}" required oninput="atualizarItem(${it.uid}, 'descricao', this.value)" placeholder="${isProd ? 'Nome do produto' : 'Ex: Limpeza de Pele'}">
+            </div>
+            <div class="form-group">
+              <label>${isProd ? 'Unidade' : 'Qtd / Horas'}</label>
+              ${isProd
+                ? `<input type="text" value="${it.unidade}" oninput="atualizarItem(${it.uid}, 'unidade', this.value)" placeholder="UN">`
+                : `<input type="number" step="0.01" min="0" value="${it.qtd}" oninput="atualizarItem(${it.uid}, 'qtd', this.value)">`}
+            </div>
+            ${isProd ? `
+              <div class="form-group">
+                <label>Quantidade</label>
+                <input type="number" step="0.01" min="0" value="${it.qtd}" oninput="atualizarItem(${it.uid}, 'qtd', this.value)">
+              </div>` : ''}
+            <div class="form-group">
+              <label>Valor Unitário (R$)</label>
+              <input type="number" step="0.01" min="0" value="${it.valorUnit || ''}" placeholder="0,00" oninput="atualizarItem(${it.uid}, 'valorUnit', this.value)">
+            </div>
+            <div class="form-group">
+              <label>Desconto (R$)</label>
+              <input type="number" step="0.01" min="0" value="${it.desconto || ''}" placeholder="0,00" oninput="atualizarItem(${it.uid}, 'desconto', this.value)">
+            </div>
+            ${isProd ? `
+              <div class="form-group">
+                <label>Frete (R$)</label>
+                <input type="number" step="0.01" min="0" value="${it.frete || ''}" placeholder="0,00" oninput="atualizarItem(${it.uid}, 'frete', this.value)">
+              </div>
+              <div class="form-group">
+                <label>NCM (opcional)</label>
+                <input type="text" value="${it.ncm}" oninput="atualizarItem(${it.uid}, 'ncm', this.value)" placeholder="Informativo">
+              </div>
+              <div class="form-group">
+                <label>CFOP (opcional)</label>
+                <input type="text" value="${it.cfop}" oninput="atualizarItem(${it.uid}, 'cfop', this.value)" placeholder="Informativo">
+              </div>` : `
+              <div class="form-group">
+                <label>Município de Prestação</label>
+                <input type="text" value="${it.municipioPrestacao}" oninput="atualizarItem(${it.uid}, 'municipioPrestacao', this.value)">
+              </div>
+              <div class="form-group">
+                <label>Cód. Serviço LC 116 (opcional)</label>
+                <input type="text" value="${it.lc116}" oninput="atualizarItem(${it.uid}, 'lc116', this.value)" placeholder="Informativo">
+              </div>`}
+            <div class="form-group" style="justify-content:center;">
+              <label>Valor Total do Item</label>
+              <strong id="itTotal-${it.uid}" style="font-size:1rem;color:#1f1b17;">${moeda(calcularTotalItem(it))}</strong>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    recalcularTotais();
+  }
+
+  window.recalcularTotais = function() {
+    let prod = 0, serv = 0, desc = 0, frete = 0, total = 0;
+    itensForm.forEach(it => {
+      const bruto = Number(it.qtd || 0) * Number(it.valorUnit || 0);
+      const d = Number(it.desconto || 0);
+      const f = it.tipoItem === 'Produto' ? Number(it.frete || 0) : 0;
+      const tot = Math.max(0, bruto - d + f);
+      if (it.tipoItem === 'Produto') prod += bruto;
+      else serv += bruto;
+      desc += d;
+      frete += f;
+      total += tot;
+    });
+    document.getElementById('resProd').innerText = moeda(prod);
+    document.getElementById('resServ').innerText = moeda(serv);
+    document.getElementById('resDesc').innerText = moeda(desc);
+    document.getElementById('resFrete').innerText = moeda(frete);
+    document.getElementById('resGeral').innerText = moeda(total);
+
+    const pago = Number(document.getElementById('valorPago').value || 0);
+    const troco = Math.max(0, pago - total);
+    document.getElementById('troco').value = moeda(troco);
+    return { prod, serv, desc, frete, total, troco };
+  };
+
+  window.aoMudarTipoDocumento = function() {
+    const tipo = document.getElementById('tipo').value;
+    document.getElementById('btnAddProduto').style.display = (tipo === 'Serviços') ? 'none' : 'inline-block';
+    document.getElementById('btnAddServico').style.display = (tipo === 'Produtos') ? 'none' : 'inline-block';
+    document.getElementById('formTitulo').innerText = 'Nota de Controle — ' + tipo;
+  };
+
+  function atualizarResumo() {
+    let total = 0, prod = 0, serv = 0;
+    notas.forEach(n => {
+      total += Number(n.total || 0);
+      if (n.totalProdutos || n.totalServicos) {
+        prod += Number(n.totalProdutos || 0);
+        serv += Number(n.totalServicos || 0);
+      } else {
+        if (n.tipo === 'NF-e' || n.tipo === 'Produtos') prod += Number(n.total || 0);
+        else serv += Number(n.total || 0);
+      }
+    });
+    document.getElementById('sumTotal').innerText = moeda(total);
+    document.getElementById('sumProd').innerText = moeda(prod);
+    document.getElementById('sumServ').innerText = moeda(serv);
+    document.getElementById('sumQtd').innerText = notas.length;
+  }
+
+  function atualizarProximoNumero() {
+    const maiorNumero = notas.reduce((max, n) => Math.max(max, Number(n.numero || 0)), 0);
+    document.getElementById('numeroSequencial').value = '#' + String(maiorNumero + 1).padStart(4, '0');
+  }
+
+  // Escuta em tempo real (mantida)
+  const q = query(notasCol, orderBy("criadoEm", "desc"));
+  onSnapshot(q, (snapshot) => {
+    notas = snapshot.docs.map(d => ({ docId: d.id, ...d.data() }));
+    statusEl.innerText = "● Sincronizado em tempo real com a nuvem";
+    statusEl.className = "status-bar sans online no-print";
+    atualizarResumo();
+    atualizarProximoNumero();
+    if (document.getElementById('tela-lista').style.display !== 'none') {
+      renderizar();
+    }
+  }, (err) => {
+    console.error(err);
+    statusEl.innerText = "Erro ao conectar com o Firebase. Verifique sua internet.";
+    statusEl.className = "status-bar sans no-print";
+  });
+
+  window.abrirTela = function(tela) {
+    ['menu', 'form', 'lista'].forEach(t => {
+      document.getElementById('tela-' + t).style.display = (t === tela) ? 'block' : 'none';
+    });
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (tela === 'menu') document.getElementById('nav-menu').classList.add('active');
+    if (tela === 'lista') {
+      document.getElementById('nav-lista').classList.add('active');
+      renderizar();
+    }
+  };
+
+  window.abrirFormulario = function(tipo) {
+    // Compatibilidade com nomes antigos caso chamados
+    if (tipo === 'NF-e') tipo = 'Produtos';
+    if (tipo === 'NFS-e') tipo = 'Serviços';
+
+    document.getElementById('tipo').value = tipo;
+    preencherDataHoraAtual();
+    atualizarProximoNumero();
+    itensForm = [];
+    if (tipo === 'Produtos') adicionarItem('Produto');
+    else if (tipo === 'Serviços') adicionarItem('Serviço');
+    else {
+      adicionarItem('Produto');
+      adicionarItem('Serviço');
+    }
+    window.aoMudarTipoDocumento();
+    window.abrirTela('form');
+    if (tipo === 'Produtos') document.getElementById('nav-produto').classList.add('active');
+    if (tipo === 'Serviços') document.getElementById('nav-servico').classList.add('active');
+  };
+
+  document.getElementById('formNota').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!itensForm.length) {
+      alert('Adicione pelo menos um produto ou serviço.');
+      return;
+    }
+    if (!validarDocCampo(document.getElementById('emitCnpj'), 'emitCnpjMsg')) {
+      alert('Verifique o CNPJ do emitente.');
+      return;
+    }
+    if (document.getElementById('cpf').value.trim() && !validarDocCampo(document.getElementById('cpf'), 'cliDocMsg')) {
+      alert('O CPF/CNPJ do cliente é inválido.');
+      return;
+    }
+
+    const btn = document.getElementById('btnSalvar');
+    btn.disabled = true;
+    btn.innerText = "Salvando...";
+
+    const totais = recalcularTotais();
+    const maiorNumero = notas.reduce((max, n) => Math.max(max, Number(n.numero || 0)), 0);
+    const resumoItens = itensForm.map(i => `${i.descricao} (${i.qtd}x)`).join(', ');
+
+    const nota = {
+      criadoEm: Date.now(),
+      numero: maiorNumero + 1,
+      serie: document.getElementById('serie').value || '',
+      numeroOficial: document.getElementById('numeroOficial').value || '-',
+      tipo: document.getElementById('tipo').value,
+      data: document.getElementById('data').value,
+      hora: document.getElementById('hora').value || '',
+      naturezaOperacao: document.getElementById('naturezaOperacao').value || '',
+      emitente: {
+        cnpj: document.getElementById('emitCnpj').value,
+        razao: document.getElementById('emitRazao').value,
+        fantasia: document.getElementById('emitFantasia').value,
+        endereco: document.getElementById('emitEndereco').value,
+        cep: document.getElementById('emitCep').value,
+        municipio: document.getElementById('emitMunicipio').value,
+        ibge: document.getElementById('emitIbge').value,
+        telefone: document.getElementById('emitTelefone').value,
+        email: document.getElementById('emitEmail').value,
+        ie: document.getElementById('emitIE').value,
+        im: document.getElementById('emitIM').value,
+        insta: document.getElementById('emitInsta').value
+      },
+      cliente: document.getElementById('cliente').value,
+      cpf: document.getElementById('cpf').value || 'Não informado',
+      clienteEmail: document.getElementById('clienteEmail').value || '',
+      contato: document.getElementById('contato').value || '-',
+      clienteEndereco: {
+        cep: document.getElementById('cliCep').value,
+        logradouro: document.getElementById('cliLogradouro').value,
+        numero: document.getElementById('cliNumero').value,
+        complemento: document.getElementById('cliComplemento').value,
+        bairro: document.getElementById('cliBairro').value,
+        cidade: document.getElementById('cliCidade').value,
+        uf: document.getElementById('cliUf').value
+      },
+      itens: itensForm.map(i => ({ ...i, totalItem: calcularTotalItem(i) })),
+      descricao: resumoItens,
+      totalProdutos: totais.prod,
+      totalServicos: totais.serv,
+      totalDescontos: totais.desc,
+      totalFrete: totais.frete,
+      total: totais.total,
+      impostos: {
+        icms: document.getElementById('impIcms').value,
+        ipi: document.getElementById('impIpi').value,
+        pis: document.getElementById('impPis').value,
+        cofins: document.getElementById('impCofins').value,
+        iss: document.getElementById('impIss').value,
+        retencoes: document.getElementById('impRetencoes').value,
+        aprox: document.getElementById('impAprox').value
+      },
+      pagamento: document.getElementById('pagamento').value,
+      parcelas: document.getElementById('parcelas').value || 1,
+      vencimentos: document.getElementById('vencimentos').value || '',
+      valorPago: Number(document.getElementById('valorPago').value || 0),
+      troco: totais.troco,
+      transportadora: document.getElementById('transportadora').value || '',
+      dadosFrete: document.getElementById('dadosFrete').value || '',
+      obs: document.getElementById('obs').value
+    };
+
+    try {
+      await addDoc(notasCol, nota);
+      // Atualiza cabeçalho com eventuais edições do emitente
+      document.getElementById('headerEmitenteInfo').innerHTML = `
+        <span class="company-title">${nota.emitente.razao}</span> &nbsp;|&nbsp; CNPJ: <strong>${nota.emitente.cnpj}</strong><br>
+        ${nota.emitente.endereco} — ${nota.emitente.municipio}, CEP ${nota.emitente.cep}<br>
+        Instagram: <strong>${nota.emitente.insta}</strong>
+      `;
+      document.getElementById('cliente').value = '';
+      document.getElementById('cpf').value = '';
+      document.getElementById('clienteEmail').value = '';
+      document.getElementById('contato').value = '';
+      document.getElementById('valorPago').value = '';
+      document.getElementById('obs').value = '';
+      window.abrirTela('lista');
+    } catch (err) {
+      alert("Erro ao salvar na nuvem: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "Salvar na Nuvem";
+    }
+  });
+
+  function renderizar() {
+    const tbody = document.getElementById('tabelaNotas');
+    const termo = (document.getElementById('buscaHistorico').value || '').toLowerCase();
+    tbody.innerHTML = '';
+
+    const filtradas = notas.filter(n => {
+      if (!termo) return true;
+      const texto = `${n.numero} ${n.cliente} ${n.cpf} ${n.descricao} ${n.tipo}`.toLowerCase();
+      return texto.includes(termo);
+    });
+
+    if (!filtradas.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#6e6459;">Nenhum documento encontrado.</td></tr>';
+      return;
+    }
+    filtradas.forEach(n => {
+      const dataBR = (n.data || '').split('-').reverse().join('/');
+      tbody.innerHTML += `
+        <tr>
+          <td>#${String(n.numero || 0).padStart(4, '0')}</td>
+          <td>${dataBR}</td>
+          <td>${n.tipo}</td>
+          <td>${n.cliente}</td>
+          <td>${n.descricao || '-'}</td>
+          <td><strong>${moeda(n.total)}</strong></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm btn-outline" onclick="imprimirNota('${n.docId}')">PDF</button>
+            <button class="btn btn-sm btn-outline" onclick="compartilharWhatsApp('${n.docId}')">Whats</button>
+            <button class="btn btn-sm btn-outline" onclick="compartilharEmail('${n.docId}')">E-mail</button>
+            <button class="btn btn-sm btn-del" onclick="excluirNota('${n.docId}')">Excluir</button>
+          </td>
+        </tr>`;
+    });
+  }
+
+  window.imprimirNota = function(docId) {
+    const n = notas.find(x => x.docId === docId);
+    if (!n) return;
+    const dataBR = (n.data || '').split('-').reverse().join('/');
+    const em = n.emitente || {
+      razao: 'Daiane Aparecida Fleischmann Szmigel',
+      cnpj: '13.407.014/0001-76',
+      endereco: 'Rua Natal, nº 379, Sala 01 — Centro',
+      municipio: 'Piên – PR',
+      cep: '83.860-000',
+      insta: '@studio.daiafle'
+    };
+
+    const linhasItens = (n.itens && n.itens.length)
+      ? n.itens.map(it => `
+          <tr>
+            <td style="padding:6px; border:1px solid #dfd4c3;">${it.tipoItem}</td>
+            <td style="padding:6px; border:1px solid #dfd4c3;">${it.codigo || '-'} ${it.descricao}
+              ${it.ncm ? `<br><small style="color:#666;">NCM: ${it.ncm}</small>` : ''}
+              ${it.cfop ? `<small style="color:#666;"> | CFOP: ${it.cfop}</small>` : ''}
+              ${it.lc116 ? `<br><small style="color:#666;">LC 116: ${it.lc116}</small>` : ''}
+            </td>
+            <td style="padding:6px; border:1px solid #dfd4c3; text-align:center;">${it.qtd} ${it.tipoItem === 'Produto' ? (it.unidade || 'UN') : ''}</td>
+            <td style="padding:6px; border:1px solid #dfd4c3; text-align:right;">${moeda(it.valorUnit)}</td>
+            <td style="padding:6px; border:1px solid #dfd4c3; text-align:right;">${moeda(it.desconto || 0)}</td>
+            <td style="padding:6px; border:1px solid #dfd4c3; text-align:right;"><strong>${moeda(it.totalItem || 0)}</strong></td>
+          </tr>`).join('')
+      : `<tr><td colspan="6" style="padding:8px; border:1px solid #dfd4c3;">${n.descricao} — <strong>${moeda(n.total)}</strong></td></tr>`;
+
+    const imp = n.impostos || {};
+    const listaImp = [
+      imp.icms ? `ICMS: ${moeda(imp.icms)}` : '',
+      imp.ipi ? `IPI: ${moeda(imp.ipi)}` : '',
+      imp.pis ? `PIS: ${moeda(imp.pis)}` : '',
+      imp.cofins ? `COFINS: ${moeda(imp.cofins)}` : '',
+      imp.iss ? `ISS: ${moeda(imp.iss)}` : '',
+      imp.retencoes ? `Retenções: ${moeda(imp.retencoes)}` : '',
+      imp.aprox ? `Valor aprox. tributos (Lei 12.741/2012): ${moeda(imp.aprox)}` : ''
+    ].filter(Boolean).join(' &nbsp;|&nbsp; ');
+
+    const endCli = n.clienteEndereco || {};
+    const endCliStr = [endCli.logradouro, endCli.numero, endCli.complemento, endCli.bairro, endCli.cidade, endCli.uf, endCli.cep].filter(Boolean).join(', ');
+
+    document.getElementById('printArea').innerHTML = `
+      <div style="border:1.5px solid #6B4226; padding:22px; max-width:800px; margin:0 auto;">
+        <div style="background:#fff4e5; border:2px solid #c96a1b; color:#8a3d00; text-align:center; padding:8px; font-weight:bold; font-size:0.85rem; margin-bottom:14px;">
+          DOCUMENTO SEM VALOR FISCAL - NÃO SUBSTITUI NOTA FISCAL
+        </div>
+        <div style="text-align:center; border-bottom:1px solid #dfd4c3; padding-bottom:12px; margin-bottom:14px;">
+          <img src="logo.png" alt="Logo" style="max-height:66px; margin-bottom:6px;"><br>
+          <span style="font-size:1rem; color:#6B4226; font-weight:300;">${em.razao}</span><br>
+          <span style="font-size:0.78rem; color:#333;">
+            CNPJ: ${em.cnpj} ${em.ie ? `&nbsp;|&nbsp; IE: ${em.ie}` : ''} ${em.im ? `&nbsp;|&nbsp; IM: ${em.im}` : ''}<br>
+            ${em.endereco} — ${em.municipio}, CEP ${em.cep} ${em.ibge ? `(IBGE: ${em.ibge})` : ''}<br>
+            ${em.telefone ? `Tel: ${em.telefone} &nbsp;|&nbsp;` : ''} ${em.email ? `E-mail: ${em.email} &nbsp;|&nbsp;` : ''} Instagram: ${em.insta || '@studio.daiafle'}
+          </span>
+        </div>
+        <h3 style="text-align:center; color:#6B4226; font-weight:300; margin-bottom:14px; text-transform:uppercase; font-size:1rem;">
+          Comprovante de Venda/Serviço — Nota de Controle (${n.tipo})
+        </h3>
+        <p style="font-size:0.84rem; line-height:1.6;">
+          <strong>Nº Controle:</strong> #${String(n.numero || 0).padStart(4, '0')} ${n.serie ? `&nbsp;|&nbsp; <strong>Série:</strong> ${n.serie}` : ''} &nbsp;|&nbsp;
+          <strong>Data/Hora:</strong> ${dataBR} ${n.hora || ''}<br>
+          ${n.naturezaOperacao ? `<strong>Natureza:</strong> ${n.naturezaOperacao}<br>` : ''}
+          <strong>Cliente:</strong> ${n.cliente} &nbsp;|&nbsp; <strong>CPF/CNPJ:</strong> ${n.cpf}<br>
+          ${n.clienteEmail ? `<strong>E-mail:</strong> ${n.clienteEmail} &nbsp;|&nbsp;` : ''} <strong>Telefone:</strong> ${n.contato || '-'}
+          ${endCliStr ? `<br><strong>Endereço:</strong> ${endCliStr}` : ''}
+        </p>
+        <table style="width:100%; border-collapse:collapse; margin-top:14px; font-size:0.82rem;">
+          <tr style="background:#f6f1ea;">
+            <th style="padding:6px; border:1px solid #dfd4c3; text-align:left; color:#6B4226;">Tipo</th>
+            <th style="padding:6px; border:1px solid #dfd4c3; text-align:left; color:#6B4226;">Descrição</th>
+            <th style="padding:6px; border:1px solid #dfd4c3; text-align:center; color:#6B4226;">Qtd</th>
+            <th style="padding:6px; border:1px solid #dfd4c3; text-align:right; color:#6B4226;">V. Unit.</th>
+            <th style="padding:6px; border:1px solid #dfd4c3; text-align:right; color:#6B4226;">Desc.</th>
+            <th style="padding:6px; border:1px solid #dfd4c3; text-align:right; color:#6B4226;">Total</th>
+          </tr>
+          ${linhasItens}
+        </table>
+        <div style="text-align:right; margin-top:12px; font-size:0.86rem; line-height:1.6;">
+          ${n.totalDescontos ? `Descontos: ${moeda(n.totalDescontos)}<br>` : ''}
+          ${n.totalFrete ? `Frete: ${moeda(n.totalFrete)}<br>` : ''}
+          <strong style="font-size:1rem;">TOTAL GERAL: ${moeda(n.total)}</strong>
+        </div>
+        <p style="margin-top:12px; font-size:0.82rem; line-height:1.5;">
+          <strong>Pagamento:</strong> ${n.pagamento} (${n.parcelas || 1}x) ${n.vencimentos ? `| Vencimentos: ${n.vencimentos}` : ''}
+          ${n.valorPago ? `| Pago: ${moeda(n.valorPago)} | Troco: ${moeda(n.troco || 0)}` : ''}
+        </p>
+        ${listaImp ? `<p style="margin-top:8px; font-size:0.78rem; color:#444;"><strong>Impostos (informativo):</strong> ${listaImp}</p>` : ''}
+        ${n.transportadora || n.dadosFrete ? `<p style="margin-top:8px; font-size:0.78rem; color:#444;"><strong>Transporte:</strong> ${n.transportadora || ''} ${n.dadosFrete || ''}</p>` : ''}
+        ${n.obs ? `<p style="margin-top:10px; font-size:0.8rem;"><strong>Observações:</strong> ${n.obs}</p>` : ''}
+        <p style="margin-top:22px; font-size:0.78rem; font-weight:bold; color:#8a3d00; text-align:center; border-top:1px solid #c96a1b; padding-top:8px;">
+          DOCUMENTO SEM VALOR FISCAL - NÃO SUBSTITUI NOTA FISCAL
+        </p>
+      </div>
+    `;
+    window.print();
+  };
+
+  // NOVO: Compartilhamento via WhatsApp e E-mail
+  function montarTextoCompartilhamento(n) {
+    const dataBR = (n.data || '').split('-').reverse().join('/');
+    return [
+      "DOCUMENTO SEM VALOR FISCAL - NÃO SUBSTITUI NOTA FISCAL",
+      `Studio Daiane Flaschmann — Comprovante de Venda/Serviço #${String(n.numero || 0).padStart(4, '0')}`,
+      `Data: ${dataBR} ${n.hora || ''}`,
+      `Cliente: ${n.cliente}`,
+      `Itens: ${n.descricao}`,
+      `Total: ${moeda(n.total)}`,
+      `Pagamento: ${n.pagamento} (${n.parcelas || 1}x)`
+    ].join('\n');
+  }
+
+  window.compartilharWhatsApp = function(docId) {
+    const n = notas.find(x => x.docId === docId);
+    if (!n) return;
+    const fone = (n.contato || '').replace(/\D/g, '');
+    const texto = encodeURIComponent(montarTextoCompartilhamento(n));
+    const url = fone.length >= 10
+      ? `https://wa.me/55${fone}?text=${texto}`
+      : `https://wa.me/?text=${texto}`;
+    window.open(url, '_blank');
+  };
+
+  window.compartilharEmail = function(docId) {
+    const n = notas.find(x => x.docId === docId);
+    if (!n) return;
+    const assunto = encodeURIComponent(`Nota de Controle #${String(n.numero || 0).padStart(4, '0')} - Studio Daiane Flaschmann`);
+    const corpo = encodeURIComponent(montarTextoCompartilhamento(n));
+    window.location.href = `mailto:${n.clienteEmail || ''}?subject=${assunto}&body=${corpo}`;
+  };
+
+  window.excluirNota = async function(docId) {
+    if (!confirm('Deseja excluir este lançamento da nuvem?')) return;
+    try {
+      await deleteDoc(doc(db, "notas_studio_daiane", docId));
+    } catch (err) {
+      alert("Erro ao excluir: " + err.message);
+    }
+  };
+
+  window.exportarCSV = function() {
+    let csv = 'Numero;Serie;Data;Hora;Tipo;Cliente;CPF;Itens;TotalProdutos;TotalServicos;Descontos;Frete;Total;Pagamento;Parcelas\n';
+    notas.forEach(n => {
+      csv += `${n.numero};${n.serie || ''};${n.data};${n.hora || ''};${n.tipo};${n.cliente};${n.cpf};"${n.descricao}";${n.totalProdutos || 0};${n.totalServicos || 0};${n.totalDescontos || 0};${n.totalFrete || 0};${n.total};${n.pagamento};${n.parcelas || 1}\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'notas_controle_studio_daiane.csv';
+    a.click();
+  };
+</script>
+</body>
+</html>
